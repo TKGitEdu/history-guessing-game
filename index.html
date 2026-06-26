@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Mở Đầu - Hãy Chọn Số Đúng</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>GAME MỞ ĐẦU - HÃY CHỌN SỐ ĐÚNG</h1>
+            
+            <!-- Khu vực Hướng dẫn & Ví dụ Demo trực quan -->
+            <div class="rules-box">
+                <p><strong>Luật chơi:</strong> Đoán 1 số gồm 4 chữ số. Hệ thống sẽ đáp lại có bao nhiêu số đúng và đúng vị trí cho tới khi đoán đúng.</p>
+                
+                <div class="demo-zone">
+                    <span class="demo-badge">VÍ DỤ DEMO MINH HỌA</span>
+                    <p class="demo-target">🔑 Giả sử số bí mật của chủ trò là: <strong>1991</strong></p>
+                    <div class="demo-flex">
+                        <div class="demo-item">
+                            <span class="guess">Bạn đoán: 9191</span>
+                            <span class="result error">➜ 1 số đúng vị trí</span>
+                        </div>
+                        <div class="demo-item">
+                            <span class="guess">Bạn đoán: 1451</span>
+                            <span class="result warning">➜ 2 số đúng vị trí</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Khu vực chơi game thật -->
+            <div class="play-zone-title">🎮 LƯỢT CHƠI CHÍNH THỨC TRÊN LỚP</div>
+            
+            <div class="input-section">
+                <input type="text" id="guess-input" maxlength="4" placeholder="Nhập 4 chữ số..." autocomplete="off">
+                <button id="guess-btn">Đoán</button>
+            </div>
+
+            <!-- Phản hồi kết quả từng lượt đoán -->
+            <div id="feedback" class="feedback-box hidden"></div>
+
+            <!-- Nút chơi lại khi kết thúc -->
+            <button id="reset-btn" class="hidden">🔄 Khởi động lại Game</button>
+
+            <!-- Lịch sử các lần đoán -->
+            <div class="history-section">
+                <h3>Lịch sử các lượt đoán:</h3>
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Lượt</th>
+                            <th>Số đã đoán</th>
+                            <th>Kết quả</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-rows">
+                        <!-- Dữ liệu JS tự đổ vào đây -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Thuyết minh lịch sử (Hiện ra khi THẮNG) -->
+            <div id="history-fact" class="fact-box hidden">
+                <h3 id="fact-year"></h3>
+                <p id="fact-content"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
